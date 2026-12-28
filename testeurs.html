@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Rejoignez le test fermé de Leximo, le jeu de proximité sémantique pour Android.">
+  <title>Tester Leximo — Ansgards Games</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101114; color: #f4f4f5; }
+    body { margin: 0; padding: 28px 18px 56px; line-height: 1.65; }
+    main { max-width: 700px; margin: 0 auto; }
+    header { border-bottom: 1px solid #34353b; padding: 14px 0 24px; margin-bottom: 28px; }
+    .brand { color: #f0b47e; font-weight: 800; letter-spacing: .22em; font-size: .9rem; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.2; margin: 16px 0 8px; }
+    h2 { font-size: 1.15rem; margin-top: 26px; }
+    p, label { font-size: 1rem; color: #d2d3d8; }
+    a { color: #f0b47e; overflow-wrap: anywhere; }
+    .card { border: 1px solid #3a3b42; border-radius: 14px; padding: 20px; background: #191b20; margin-top: 24px; }
+    .note { color: #b7bac2; font-size: .92rem; }
+    input[type="email"] { box-sizing: border-box; display: block; width: 100%; margin-top: 8px; padding: 13px 14px; border: 1px solid #555761; border-radius: 9px; background: #101114; color: #fff; font: inherit; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0; }
+    .consent input { margin-top: 6px; accent-color: #f0b47e; }
+    button { border: 0; border-radius: 9px; padding: 13px 18px; background: #f0b47e; color: #17120e; font: inherit; font-weight: 750; cursor: pointer; }
+    button:hover { filter: brightness(1.08); }
+    footer { border-top: 1px solid #34353b; margin-top: 36px; padding-top: 18px; color: #a7a9b0; font-size: .9rem; }
+    .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">LEXIMO · ANSGARDS GAMES</div>
+    <h1>Deviens testeur de Leximo</h1>
+    <p>Leximo est un jeu de mots où chaque proposition te rapproche du mot secret. Nous cherchons des joueurs Android pour essayer le test fermé et nous faire un retour honnête.</p>
+  </header>
+
+  <section class="card">
+    <h2>Comment participer</h2>
+    <p>Il faut un téléphone ou une tablette Android et un compte Google Play. Quand Google Play aura ouvert l’accès au test, nous t’enverrons le lien d’invitation à l’adresse indiquée. Pour aider le test, garde l’application installée pendant 14 jours et ouvre-la de temps en temps. Le test est gratuit ; aucune note ni avis public n’est demandé.</p>
+    <p class="note">La version est en cours de validation par Google Play. L’inscription sert à recevoir l’invitation dès que le test sera accessible.</p>
+
+    <form action="https://formsubmit.co/ansgardsgames@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Leximo — demande de testeur Android">
+      <input type="hidden" name="_next" value="https://nehaliel.github.io/leximo-privacy/merci.html">
+      <input type="hidden" name="_autoresponse" value="Merci pour ton intérêt pour le test fermé de Leximo. Nous t’enverrons l’invitation lorsque l’accès Google Play sera disponible. — Ansgards Games">
+      <input type="hidden" name="_url" value="https://nehaliel.github.io/leximo-privacy/testeurs.html">
+      <div class="honeypot" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <label for="email"><strong>Adresse e-mail utilisée avec Google Play</strong></label>
+      <input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="toi@exemple.com">
+      <label class="consent"><input type="checkbox" name="android_device" value="yes" required><span>J’ai accès à un appareil Android et je peux participer au test pendant 14 jours.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>J’accepte que mon adresse soit transmise à Ansgards Games pour recevoir l’invitation et les informations du test. Elle ne sera pas publiée ni utilisée pour du marketing. Je peux demander sa suppression à <a href="mailto:ansgardsgames@gmail.com">ansgardsgames@gmail.com</a>. <a href="https://nehaliel.github.io/leximo-privacy/">Politique de confidentialité</a>.</span></label>
+      <button type="submit">Demander une invitation</button>
+    </form>
+    <p class="note">Lors de la première inscription, FormSubmit enverra à Ansgards Games un e-mail de confirmation du formulaire. Une fois confirmé, les demandes sont transférées automatiquement par e-mail. FormSubmit indique conserver les soumissions pendant 30 jours ; voir sa <a href="https://formsubmit.co/privacy.pdf">politique de confidentialité</a>.</p>
+  </section>
+  <footer>Questions ? <a href="mailto:ansgardsgames@gmail.com">ansgardsgames@gmail.com</a> · <a href="https://nehaliel.github.io/leximo-privacy/">Confidentialité</a></footer>
+</main>
+</body>
+</html>
+
