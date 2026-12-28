@@ -23,6 +23,8 @@
     .consent input { margin-top: 6px; accent-color: #f0b47e; }
     button { border: 0; border-radius: 9px; padding: 13px 18px; background: #f0b47e; color: #17120e; font: inherit; font-weight: 750; cursor: pointer; }
     button:hover { filter: brightness(1.08); }
+    button:disabled { cursor: progress; opacity: .7; }
+    .form-status { min-height: 1.5em; margin: 12px 0 0; color: #f0b47e; }
     footer { border-top: 1px solid #34353b; margin-top: 36px; padding-top: 18px; color: #a7a9b0; font-size: .9rem; }
     .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   </style>
@@ -41,22 +43,34 @@
     <p>Il faut un téléphone ou une tablette Android et un compte Google Play. Quand Google Play aura ouvert l’accès au test, nous t’enverrons le lien d’invitation à l’adresse indiquée. Pour aider le test, garde l’application installée pendant 14 jours et ouvre-la de temps en temps. Le test est gratuit ; aucune note ni avis public n’est demandé.</p>
     <p class="note">La version est en cours de validation par Google Play. L’inscription sert à recevoir l’invitation dès que le test sera accessible.</p>
 
-    <form action="https://formsubmit.co/ansgardsgames@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Leximo — demande de testeur Android">
-      <input type="hidden" name="_next" value="https://nehaliel.github.io/leximo-privacy/merci.html">
-      <input type="hidden" name="_autoresponse" value="Merci pour ton intérêt pour le test fermé de Leximo. Nous t’enverrons l’invitation lorsque l’accès Google Play sera disponible. — Ansgards Games">
-      <input type="hidden" name="_url" value="https://nehaliel.github.io/leximo-privacy/testeurs.html">
+    <form id="signup-form" action="https://script.google.com/macros/s/AKfycbwK_IXWCdKjArE7rHoLS_yeQTS05dGHdk_HnCSYzJk1xuOthrgY5k56_HQGIBbiMyct/exec" method="POST">
+      <input type="hidden" name="language" value="fr">
       <div class="honeypot" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <label for="email"><strong>Adresse e-mail utilisée avec Google Play</strong></label>
       <input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="toi@exemple.com">
       <label class="consent"><input type="checkbox" name="android_device" value="yes" required><span>J’ai accès à un appareil Android et je peux participer au test pendant 14 jours.</span></label>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>J’accepte que mon adresse soit transmise à Ansgards Games pour recevoir l’invitation et les informations du test. Elle ne sera pas publiée ni utilisée pour du marketing. Je peux demander sa suppression à <a href="mailto:ansgardsgames@gmail.com">ansgardsgames@gmail.com</a>. <a href="https://nehaliel.github.io/leximo-privacy/">Politique de confidentialité</a>.</span></label>
       <button type="submit">Demander une invitation</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
-    <p class="note">Lors de la première inscription, FormSubmit enverra à Ansgards Games un e-mail de confirmation du formulaire. Une fois confirmé, les demandes sont transférées automatiquement par e-mail. FormSubmit indique conserver les soumissions pendant 30 jours ; voir sa <a href="https://formsubmit.co/privacy.pdf">politique de confidentialité</a>.</p>
+    <p class="note">La demande est envoyée directement à Ansgards Games. Aucun e-mail d’activation de formulaire n’est nécessaire.</p>
   </section>
   <footer>Questions ? <a href="mailto:ansgardsgames@gmail.com">ansgardsgames@gmail.com</a> · <a href="https://nehaliel.github.io/leximo-privacy/">Confidentialité</a></footer>
 </main>
+<script>
+  const signupForm = document.getElementById('signup-form');
+  const signupButton = signupForm.querySelector('button[type="submit"]');
+  const signupStatus = document.getElementById('form-status');
+  signupForm.addEventListener('submit', function (event) {
+    if (!signupForm.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+    signupButton.disabled = true;
+    signupButton.textContent = 'Envoi en cours…';
+    signupStatus.textContent = 'Transmission de ta demande à Ansgards Games…';
+  });
+</script>
 </body>
 </html>
 
