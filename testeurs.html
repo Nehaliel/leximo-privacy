@@ -18,12 +18,12 @@
     a { color: #f0b47e; overflow-wrap: anywhere; }
     .card { border: 1px solid #3a3b42; border-radius: 14px; padding: 20px; background: #191b20; margin-top: 24px; }
     .note { color: #b7bac2; font-size: .92rem; }
-    input[type="email"] { box-sizing: border-box; display: block; width: 100%; margin-top: 8px; padding: 13px 14px; border: 1px solid #555761; border-radius: 9px; background: #101114; color: #fff; font: inherit; }
+    input[type="email"], select { box-sizing: border-box; display: block; width: 100%; margin-top: 8px; padding: 13px 14px; border: 1px solid #555761; border-radius: 9px; background: #101114; color: #fff; font: inherit; }
     .consent { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0; }
     .consent input { margin-top: 6px; accent-color: #f0b47e; }
     button { border: 0; border-radius: 9px; padding: 13px 18px; background: #f0b47e; color: #17120e; font: inherit; font-weight: 750; cursor: pointer; }
     button:hover { filter: brightness(1.08); }
-    button:disabled { cursor: progress; opacity: .7; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
     .form-status { min-height: 1.5em; margin: 12px 0 0; color: #f0b47e; }
     footer { border-top: 1px solid #34353b; margin-top: 36px; padding-top: 18px; color: #a7a9b0; font-size: .9rem; }
     .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
@@ -43,13 +43,18 @@
     <p>Il faut un téléphone ou une tablette Android et un compte Google Play. Indique l’adresse e-mail associée à ton compte Google Play et nous te contacterons par e-mail avec les prochaines étapes. Si tu participes, garde l’application installée pendant 14 jours et ouvre-la de temps en temps. Le test est gratuit ; aucune note ni avis public n’est demandé.</p>
 
     <form id="signup-form" action="https://script.google.com/macros/s/AKfycbwK_IXWCdKjArE7rHoLS_yeQTS05dGHdk_HnCSYzJk1xuOthrgY5k56_HQGIBbiMyct/exec" method="POST">
-      <input type="hidden" name="language" value="fr">
       <div class="honeypot" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <label for="email"><strong>Adresse e-mail utilisée avec Google Play</strong></label>
       <input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="toi@exemple.com">
+      <label for="language"><strong>Langue souhaitée pour les échanges</strong></label>
+      <select id="language" name="language" required>
+        <option value="" disabled selected>Choisis ta langue</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
       <label class="consent"><input type="checkbox" name="android_device" value="yes" required><span>J’ai accès à un appareil Android et je peux participer au test pendant 14 jours.</span></label>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>J’accepte que mon adresse soit transmise à Ansgards Games pour recevoir l’invitation et les informations du test. Elle ne sera pas publiée ni utilisée pour du marketing. Je peux demander sa suppression à <a href="mailto:ansgardsgames@gmail.com">ansgardsgames@gmail.com</a>. <a href="https://nehaliel.github.io/leximo-privacy/">Politique de confidentialité</a>.</span></label>
-      <button type="submit">Demander une invitation</button>
+      <button id="submit-button" type="submit" disabled>Demander une invitation</button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
     <p class="note">La demande est envoyée directement à Ansgards Games. Aucun e-mail d’activation de formulaire n’est nécessaire.</p>
@@ -59,7 +64,11 @@
 <script>
   const signupForm = document.getElementById('signup-form');
   const signupButton = signupForm.querySelector('button[type="submit"]');
+  const signupLanguage = document.getElementById('language');
   const signupStatus = document.getElementById('form-status');
+  signupLanguage.addEventListener('change', function () {
+    signupButton.disabled = !signupLanguage.value;
+  });
   signupForm.addEventListener('submit', function (event) {
     if (!signupForm.reportValidity()) {
       event.preventDefault();
