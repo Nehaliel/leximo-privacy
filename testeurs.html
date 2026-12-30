@@ -67,6 +67,7 @@
   const signupButton = signupForm.querySelector('button[type="submit"]');
   const signupLanguage = document.getElementById('language');
   const signupStatus = document.getElementById('form-status');
+  signupButton.disabled = !signupLanguage.value;
   signupLanguage.addEventListener('change', function () {
     signupButton.disabled = !signupLanguage.value;
   });
