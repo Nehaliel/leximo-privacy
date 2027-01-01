@@ -43,14 +43,24 @@
     <p>Il faut un téléphone ou une tablette Android et un compte Google Play. Indique l’adresse e-mail associée à ton compte Google Play et nous te contacterons par e-mail avec les prochaines étapes. Si tu participes, garde l’application installée pendant 14 jours et ouvre-la de temps en temps. Le test est gratuit ; aucune note ni avis public n’est demandé.</p>
 
     <form id="signup-form" action="https://script.google.com/macros/s/AKfycbwK_IXWCdKjArE7rHoLS_yeQTS05dGHdk_HnCSYzJk1xuOthrgY5k56_HQGIBbiMyct/exec" method="POST">
+      <input type="hidden" name="page_language" value="fr">
       <div class="honeypot" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <label for="language"><strong>Langue préférée pour recevoir les e-mails</strong></label>
+      <label for="language"><strong>Langue préférée pour nos réponses par e-mail</strong></label>
       <select id="language" name="language" required>
-        <option value="" disabled selected>Choisis ta langue</option>
+        <option value="" disabled selected>Choisis ta langue pour les e-mails</option>
         <option value="fr">Français</option>
         <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="ru">Русский</option>
+        <option value="tr">Türkçe</option>
+        <option value="uk">Українська</option>
       </select>
-      <p class="note">Choisis une langue pour activer le bouton d’envoi.</p>
+      <p class="note">Ce choix sert uniquement à indiquer la langue de notre réponse par e-mail. Il ne change pas la langue de cette page.</p>
       <label for="email"><strong>Adresse e-mail utilisée avec Google Play</strong></label>
       <input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="toi@exemple.com">
       <label class="consent"><input type="checkbox" name="android_device" value="yes" required><span>J’ai accès à un appareil Android et je peux participer au test pendant 14 jours.</span></label>
