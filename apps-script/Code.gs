@@ -8,17 +8,76 @@ const LEXIMO_SIGNUP = Object.freeze({
   formUrlEn: 'https://nehaliel.github.io/leximo-privacy/testers.html',
   duplicateWindowSeconds: 900,
   emailLanguages: Object.freeze({
-    fr: 'Français',
-    en: 'English',
-    es: 'Español',
-    de: 'Deutsch',
-    it: 'Italiano',
-    nl: 'Nederlands',
-    pl: 'Polski',
+    'af': 'Afrikaans',
+    'sq': 'Shqip',
+    'am': 'አማርኛ',
+    'ar': 'العربية',
+    'hy': 'Հայերեն',
+    'az': 'Azərbaycan dili',
+    'eu': 'Euskara',
+    'bn': 'বাংলা',
+    'bs': 'Bosanski',
+    'bg': 'Български',
+    'my': 'မြန်မာဘာသာ',
+    'ca': 'Català',
+    'zh-Hans': '简体中文',
+    'zh-Hant': '繁體中文',
+    'hr': 'Hrvatski',
+    'cs': 'Čeština',
+    'da': 'Dansk',
+    'nl': 'Nederlands',
+    'en': 'English',
+    'et': 'Eesti',
+    'fi': 'Suomi',
+    'fr': 'Français',
+    'gl': 'Galego',
+    'ka': 'ქართული',
+    'de': 'Deutsch',
+    'el': 'Ελληνικά',
+    'he': 'עברית',
+    'hi': 'हिन्दी',
+    'hu': 'Magyar',
+    'is': 'Íslenska',
+    'id': 'Bahasa Indonesia',
+    'ga': 'Gaeilge',
+    'it': 'Italiano',
+    'ja': '日本語',
+    'kk': 'Қазақ тілі',
+    'km': 'ភាសាខ្មែរ',
+    'ko': '한국어',
+    'lv': 'Latviešu',
+    'lt': 'Lietuvių',
+    'mk': 'Македонски',
+    'ms': 'Bahasa Melayu',
+    'mt': 'Malti',
+    'mn': 'Монгол',
+    'ne': 'नेपाली',
+    'no': 'Norsk',
+    'fa': 'فارسی',
+    'pl': 'Polski',
+    'pt-PT': 'Português (Portugal)',
     'pt-BR': 'Português (Brasil)',
-    ru: 'Русский',
-    tr: 'Türkçe',
-    uk: 'Українська',
+    'pa': 'ਪੰਜਾਬੀ',
+    'ro': 'Română',
+    'ru': 'Русский',
+    'sr': 'Српски',
+    'si': 'සිංහල',
+    'sk': 'Slovenčina',
+    'sl': 'Slovenščina',
+    'es': 'Español',
+    'sw': 'Kiswahili',
+    'sv': 'Svenska',
+    'fil': 'Filipino',
+    'ta': 'தமிழ்',
+    'te': 'తెలుగు',
+    'th': 'ไทย',
+    'tr': 'Türkçe',
+    'uk': 'Українська',
+    'ur': 'اردو',
+    'uz': 'O‘zbek',
+    'vi': 'Tiếng Việt',
+    'cy': 'Cymraeg',
+    'yi': 'ייִדיש',
   }),
 });
 
@@ -32,7 +91,7 @@ function doGet() {
 function doPost(event) {
   const parameters = (event && event.parameter) || {};
   const pageLanguage = parameters.page_language === 'en' ? 'en' : 'fr';
-  const emailLanguage = getEmailLanguage_(parameters.language);
+  const emailLanguage = getEmailLanguage_(parameters.language, parameters.language_other);
 
   // Ignore automated submissions without notifying the mailbox.
   if (String(parameters._honey || '').trim()) {
@@ -102,8 +161,12 @@ function doPost(event) {
   }
 }
 
-function getEmailLanguage_(code) {
+function getEmailLanguage_(code, customLabel) {
   const normalizedCode = String(code || '').trim();
+  if (normalizedCode === 'other') {
+    const label = String(customLabel || '').replace(/[\\r\\n\\t]/g, ' ').trim().slice(0, 80);
+    return label ? { code: 'other', label: label } : null;
+  }
   const label = LEXIMO_SIGNUP.emailLanguages[normalizedCode];
   return label ? { code: normalizedCode, label: label } : null;
 }
