@@ -27,3 +27,6 @@ The current deployment runs as the Ansgards account and is accessible to **Anyon
 
 The handler checks both required consent fields, validates the address and selected reply language, rate-limits duplicate notifications, and returns a French or English success/failure page based on the form the applicant used. Selecting an email language does not switch the page language.
 
+
+
+The signup dropdown lists 70+ languages by their native names, plus an `Other` option with a custom label. This only records the applicant’s preferred email reply language; it never changes the French or English page language.
